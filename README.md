@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Testing Project — CyPS 2026
 
-## Getting Started
+Proyecto universitario de pruebas unitarias y análisis estático de código.  
+Componentes testeados: `PriceCard.tsx` y `FormatCurrency.ts`.
 
-First, run the development server:
+---
+
+## Requisitos previos
+
+| Herramienta | Versión mínima | Descarga |
+|---|---|---|
+| Node.js | 18.x o superior | https://nodejs.org |
+| npm | 9.x o superior | incluido con Node.js |
+| Docker Desktop | cualquier versión reciente | https://docker.com/products/docker-desktop |
+
+---
+
+## Instalación
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# 1. Clonar o descargar el proyecto
+cd testing-project
+
+# 2. Instalar dependencias
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Correr los tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Correr todos los tests una vez
+npm run test
 
-## Learn More
+# Correr en modo watch (re-corre al guardar cambios)
+npm run test:watch
 
-To learn more about Next.js, take a look at the following resources:
+# Correr con reporte de cobertura
+npm run test:coverage
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+El reporte de cobertura se genera en `coverage/index.html` — abrilo directamente en el browser para ver qué líneas están testeadas.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Análisis con SonarQube (Ruta 3)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Paso 1 — Levantar SonarQube con Docker
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Asegurate de que **Docker Desktop esté abierto** antes de correr este comando:
+
+```bash
+docker run -d --name sonarqube -p 9000:9000 sonarqube:community
+```
+
+Esperá 2-3 minutos y abrí http://localhost:9000  
+Usuario: `admin` — Contraseña: `admin` (te pedirá cambiarla la primera vez)
+
+Si ya lo corriste antes y el contenedor existe:
+
+```bash
+docker start sonarqube
+```
+
+### Paso 2 — Generar el token en SonarQube
+
+1. Entrá a http://localhost:9000
+2. Click en tu avatar (arriba a la derecha) → **My Account** → **Security**
+3. En **Generate Token**: escribí un nombre (ej. `scanner`), tipo **Global Analysis Token** → **Generate**
+4. Copiá el token generado
+
+### Paso 3 — Configurar el token
+
+Abrí `sonar-project.properties` y pegá el token en la línea:
+
+```properties
+sonar.token=TU_TOKEN_AQUI
+```
+
+### Paso 4 — Generar el coverage y correr el scanner
+
+```bash
+# Primero generar el lcov.info que SonarQube lee
+npm run test:coverage
+
+# Luego correr el análisis
+npx sonar-scanner
+```
+
+### Paso 5 — Ver el dashboard
+
+Abrí http://localhost:9000/projects — el proyecto aparece con cobertura, bugs, code smells y duplicaciones.
+
+---
+
+## Estructura del proyecto
+
+```
+testing-project/
+├── app/                    # App de Next.js
+├── components/
+│   └── PriceCard.tsx       # Componente testeado
+├── utils/
+│   └── FormatCurrency.ts   # Funciones utilitarias testeadas
+├── tests/
+│   ├── PriceCard.test.tsx  # Tests del componente
+│   └── Formatcurrency.test.ts  # Tests de las utilidades
+├── coverage/               # Reporte de cobertura (generado)
+├── jest.config.js          # Configuración de Jest
+├── jest.setup.ts           # Setup de jest-dom
+└── sonar-project.properties # Configuración de SonarQube
+```

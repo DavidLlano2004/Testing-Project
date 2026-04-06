@@ -1,0 +1,6 @@
+projectKey=Testing-class
+serverUrl=http://localhost:9000
+serverVersion=26.3.0.120487
+dashboardUrl=http://localhost:9000/dashboard?id=Testing-class
+ceTaskId=45de5623-766d-4181-95e1-57955435396c
+ceTaskUrl=http://localhost:9000/api/ce/task?id=45de5623-766d-4181-95e1-57955435396c

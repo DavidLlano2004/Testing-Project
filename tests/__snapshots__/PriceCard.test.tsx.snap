@@ -1,0 +1,54 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`PriceCard — snapshot el componente luce igual que la última vez que se aprobó 1`] = `
+<DocumentFragment>
+  <div
+    class="price-card"
+    data-testid="price-card"
+  >
+    <h2
+      class="price-card__name"
+      data-testid="product-name"
+    >
+      Café molido
+    </h2>
+    <div
+      class="price-card__details"
+    >
+      <div
+        class="price-card__row"
+        data-testid="subtotal"
+      >
+        <span>
+          Subtotal (4 unid.):
+        </span>
+        <span>
+          $100.00
+        </span>
+      </div>
+      <div
+        class="price-card__row"
+        data-testid="iva"
+      >
+        <span>
+          IVA (19%):
+        </span>
+        <span>
+          $19.00
+        </span>
+      </div>
+      <div
+        class="price-card__row price-card__row--total"
+        data-testid="total"
+      >
+        <span>
+          Total:
+        </span>
+        <span>
+          $119.00
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
